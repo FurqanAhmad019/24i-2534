@@ -1,0 +1,20 @@
+{
+  "name": "files",
+  "version": "1.0.0",
+  "description": "",
+  "main": "observable_notebook.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "d3": "^7.9.2",
+    "vega": "^6.4.0",
+    "vega-embed": "^7.4.0",
+    "vega-lite": "^6.5.0"
+  }
+}

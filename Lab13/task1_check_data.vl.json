@@ -1,0 +1,16 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Task 1: total rows and missing pm25 count. Also inspect the table in Data Viewer (source_0).",
+  "data": {"url": "https://YOUR-LINK/air_quality.csv", "format": {"type": "csv", "parse": {"date": "date", "pm25": "number", "temperature_c": "number", "wind_speed_kmh": "number"}}},
+  "transform": [
+    {"calculate": "isValid(datum.pm25) ? 0 : 1", "as": "is_missing"},
+    {"aggregate": [{"op": "count", "as": "total_rows"}, {"op": "sum", "field": "is_missing", "as": "missing_pm25"}], "groupby": []},
+    {"fold": ["total_rows", "missing_pm25"], "as": ["metric", "value"]}
+  ],
+  "mark": {"type": "bar"},
+  "encoding": {
+    "x": {"field": "metric", "type": "nominal", "title": null},
+    "y": {"field": "value", "type": "quantitative"},
+    "tooltip": [{"field": "metric"}, {"field": "value"}]
+  }
+}

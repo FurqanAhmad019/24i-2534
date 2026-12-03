@@ -1,0 +1,18 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Task 4: monthly average PM2.5 per station",
+  "data": {"url": "https://YOUR-LINK/air_quality.csv", "format": {"type": "csv", "parse": {"date": "date", "pm25": "number", "temperature_c": "number", "wind_speed_kmh": "number"}}},
+  "transform": [{"filter": "isValid(datum.pm25)"}],
+  "mark": "bar",
+  "encoding": {
+    "x": {"timeUnit": "month", "field": "date", "type": "ordinal", "title": "Month"},
+    "xOffset": {"field": "station", "type": "nominal"},
+    "y": {"aggregate": "mean", "field": "pm25", "type": "quantitative", "title": "Average PM2.5"},
+    "color": {"field": "station", "type": "nominal"},
+    "tooltip": [
+      {"timeUnit": "month", "field": "date", "type": "ordinal", "title": "Month"},
+      {"field": "station", "type": "nominal"},
+      {"aggregate": "mean", "field": "pm25", "type": "quantitative", "title": "Avg PM2.5", "format": ".1f"}
+    ]
+  }
+}
