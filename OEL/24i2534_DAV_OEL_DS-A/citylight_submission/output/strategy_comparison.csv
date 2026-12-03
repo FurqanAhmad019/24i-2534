@@ -1,0 +1,10 @@
+strategy,scenario,spend,cash,theft,unpaid,hours,rel,total,payback_total_yrs,payback_cash_yrs,feeders,regions,rural_spend
+Recommended (value + one-feeder-per-region rule),low,70,30.951,19.742,11.208,101.205,12.863,43.814,1.598,2.262,7,4,3
+Recommended (value + one-feeder-per-region rule),mid,70,41.671,26.323,15.348,129.317,16.437,58.108,1.205,1.68,7,4,3
+Recommended (value + one-feeder-per-region rule),high,70,52.392,32.904,19.488,157.43,20.01,72.401,0.967,1.336,7,4,3
+Cash-first (Finance view),low,69,37.706,19.742,17.963,0.0,0.0,37.706,1.83,1.83,8,3,0
+Cash-first (Finance view),mid,69,51.825,26.323,25.501,0.0,0.0,51.825,1.331,1.331,8,3,0
+Cash-first (Finance view),high,69,65.943,32.904,33.04,0.0,0.0,65.943,1.046,1.046,8,3,0
+Worst-first (priority rank),low,68,12.816,8.27,4.546,113.242,8.702,21.518,3.16,5.306,4,4,27
+Worst-first (priority rank),mid,68,17.314,11.027,6.287,144.699,11.119,28.433,2.392,3.927,4,4,27
+Worst-first (priority rank),high,68,21.812,13.784,8.028,176.155,13.536,35.348,1.924,3.118,4,4,27

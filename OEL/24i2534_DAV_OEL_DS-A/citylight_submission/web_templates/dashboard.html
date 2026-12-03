@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CityLight Boardroom Decision System</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mut:#5b6675;--line:#dde2e8;--acc:#0b6bcb;--bad:#c0392b;--ok:#1e8e5a;--warn:#d98a00}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b222b;--ink:#e8edf3;--mut:#9aa7b6;--line:#2b3542;--acc:#5aa9ff;--bad:#ff7b6b;--ok:#4fd08f;--warn:#f0b03a}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:16px 22px;border-bottom:1px solid var(--line);background:var(--card)}h1{margin:0 0 4px;font-size:20px}
+#headline{font-size:17px;font-weight:600}main{padding:16px 22px;max-width:1200px;margin:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.k b{display:block;font-size:20px}.k span{color:var(--mut);font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px;overflow-x:auto}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.ctl input[type=range]{width:260px}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 10px;cursor:pointer}button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.crumb{margin-bottom:8px;color:var(--mut)}.crumb a{color:var(--acc);cursor:pointer;text-decoration:underline}
+table{width:100%;border-collapse:collapse}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut)}tr.row{cursor:pointer}tr.row:hover{background:rgba(120,140,170,.12)}
+.bar{height:10px;background:var(--acc);border-radius:3px;min-width:1px}.bar.b{background:var(--bad)}.bar.g{background:var(--ok)}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;background:rgba(120,140,170,.18)}.tag.y{background:var(--ok);color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+.pair{margin:8px 0}.pair small{color:var(--mut)}svg text{fill:var(--mut);font-size:11px}.note{color:var(--mut);font-size:12px}
+</style></head><body>
+<header><h1>CityLight Boardroom Decision System</h1><div id="headline"></div></header>
+<main>
+<div class="card ctl"><b>Test the assumptions:</b>
+<label>Option effectiveness <input id="sl" type="range" min="0" max="100" value="50"> <span id="slv"></span></label>
+<span><button data-t="0">Low end</button> <button data-t="50" class="on">Midpoint</button> <button data-t="100">High end</button></span>
+<span class="note">Each option works within the board's stated range (e.g. anti-theft cuts unbilled energy 30-50%). Slider = position inside every range.</span></div>
+<div class="kpis" id="kpis"></div>
+<div class="crumb" id="crumb"></div>
+<div id="view"></div>
+<p class="note">Related tables behind this page: feeder dimension (40 rows), monthly facts (480 rows), option dimension (4 rows) and plan (feeder x option). Calculated measures: loss %, unpaid %, benefit = money recovered + valued outage hours avoided, payback = spend / yearly benefit. All come from pipeline.py output, so numbers match the report.</p>
+</main>
+<script>
+const DATA=/*__DATA__*/null;
+const D=DATA,F=D.feeders,O=D.opts,Mo=D.monthly,fin=Number.isFinite;
+const $=s=>document.querySelector(s),f1=(x,d=1)=>Number(x).toFixed(d);
+let t=.5,S={level:'company',region:null,feeder:null};
+const eff=o=>O[o].lo+(O[o].hi-O[o].lo)*t;
+function ben(f){let a=0,p=0,h=0,r=0;for(const o of f.plan){if(o=='A')a=f.A_base*eff('A');if(o=='S'||o=='C')p=f.unpaid_base*eff(o);if(o=='T'){h=f.overload_hours*eff('T');r=f.T_base*eff('T')}}return{cash:a+p,hours:h,rel:r,total:a+p+r}}
+const sum=(a,fn)=>a.reduce((s,x)=>s+fn(x),0);
+const REG=[...new Set(F.map(f=>f.region))];
+const optTxt=p=>p?[...p].map(o=>O[o].name).join(' + '):'Not funded';
+function totals(list){const b=list.map(ben),spend=sum(list,f=>f.cost_m),tot=sum(b,x=>x.total);return{spend,cash:sum(b,x=>x.cash),hrs:sum(b,x=>x.hours),tot,pay:tot?spend/tot:null,n:list.filter(f=>f.selected).length}}
+function kpis(list){const T=totals(list),sup=sum(list,f=>f.supplied_mwh_yr),unb=sum(list,f=>f.unbilled_mwh_yr),unp=sum(list,f=>f.unpaid_rs_m),bil=sum(list,f=>f.unpaid_rs_m/(f.nonpay_pct/100)),oh=sum(list,f=>f.outage_hours);
+$('#kpis').innerHTML=[['Energy supplied',f1(sup/1000)+' GWh/yr'],['Not billed',f1(unb/sup*100)+'%'],['Bills unpaid','Rs '+f1(unp,0)+'M ('+f1(unp/bil*100)+'%)'],['Unplanned outage hours',f1(oh,0)],['Planned spend','Rs '+T.spend+'M on '+T.n+' feeders'],['Expected benefit / yr','Rs '+f1(T.tot)+'M'],['Payback',T.pay?f1(T.pay,2)+' yrs':'n/a']].map(([a,b])=>`<div class="k"><span>${a}</span><b>${b}</b></div>`).join('')}
+function headline(){const top=[...F].sort((a,b)=>b.A_base-a.A_base).slice(0,8),share=sum(top,f=>f.A_base)/sum(F,f=>f.A_base)*100,C=D.company;
+$('#headline').textContent=`CityLight does not bill ${f1(C.loss_pct)}% of the energy it buys and ${f1(C.nonpay_pct)}% of billed money is unpaid; just 8 feeders hold ${f1(share,0)}% of the unbilled value, so a targeted Rs ${D.budget}M plan beats spreading money evenly.`}
+const bar=(v,max,c='')=>`<div class="bar ${c}" style="width:${Math.max(1,v/max*100)}%"></div>`;
+const strip=(list,key,max)=>`<svg width="150" height="22">${list.map(f=>`<circle cx="${4+f[key]/max*140}" cy="11" r="3.5" fill="${f.selected?'#1e8e5a':'#8a97a8'}" opacity=".8"/>`).join('')}</svg>`;
+function revCard(){const R=D.revision;if(!R)return '';const dd=(g)=>f1(g,g.unit==' GWh'?2:1);
+return `<div class="card"><b>Emergency revision: budget Rs ${R.budget_before}M to Rs ${R.budget_after}M, one feeder per region, Rural meters corrected (supplied / ${R.factor})</b>
+<div class="grid2"><div><table><tr><th>Key figure</th><th>Before</th><th>After</th></tr>${R.figures.map(g=>`<tr><td>${g.label}</td><td>${f1(g.before,g.unit==' GWh'?2:1)}${g.unit}</td><td><b>${f1(g.after,g.unit==' GWh'?2:1)}${g.unit}</b></td></tr>`).join('')}</table>
+<p class="note">${R.rows_fixed} feeder-months corrected (only Nov and Dec 2025 fall in the 12-month data window). The correction alone does not change the funded set; the budget cut does.</p></div>
+<div><table><tr><th>Region</th><th>Feeders</th><th>Spend</th></tr>${R.regions.map(r=>`<tr><td>${r.region}</td><td>${r.n_before} to ${r.n_after}</td><td>Rs ${r.spend_before}M to Rs ${r.spend_after}M</td></tr>`).join('')}</table>
+<p class="note">Plan: ${R.plan_before.n} feeders, Rs ${R.plan_before.spend}M to ${R.plan_after.n} feeders, Rs ${R.plan_after.spend}M (mid benefit Rs ${f1(R.plan_before.benefit)}M to Rs ${f1(R.plan_after.benefit)}M a year; slider-independent snapshot).</p></div></div>
+<b>Feeders that left or changed</b> <span class="note">(entered: ${R.changes.filter(c=>c.change=='Entered the plan').length||'none'}; click a row)</span>
+<table><tr><th>Feeder</th><th>Change</th><th>Before</th><th>After</th><th>Reason</th></tr>${R.changes.map(c=>`<tr class="row" data-f="${c.feeder}"><td><b>${c.feeder}</b> ${c.region}</td><td>${c.change}</td><td>${c.before_name} (Rs ${c.cost_before}M)</td><td>${c.after_name} (Rs ${c.cost_after}M)</td><td class="note">${c.reason}</td></tr>`).join('')}</table></div>`}
+function company(){const mx=Math.max(...F.map(f=>f.loss_pct));
+return revCard()+`<div class="card"><b>Company health by region</b> <span class="note">(click a row). Dots = individual feeders' loss %, green = funded: averages hide the spread.</span><table><tr><th>Region</th><th>Feeders</th><th>Loss %</th><th>Spread of feeder losses</th><th>Unpaid %</th><th>Outage hours</th><th>Funded</th><th>Spend</th></tr>`+
+REG.map(r=>{const l=F.filter(f=>f.region==r),sup=sum(l,f=>f.supplied_mwh_yr),ls=sum(l,f=>f.unbilled_mwh_yr)/sup*100,bil=sum(l,f=>f.unpaid_rs_m/(f.nonpay_pct/100)),np=sum(l,f=>f.unpaid_rs_m)/bil*100;
+return `<tr class="row" data-r="${r}"><td><b>${r}</b></td><td>${l.length}</td><td>${f1(ls)} ${bar(ls,mx,'b')}</td><td>${strip(l,'loss_pct',mx)}</td><td>${f1(np)}</td><td>${f1(sum(l,f=>f.outage_hours),0)}</td><td>${l.filter(f=>f.selected).length}</td><td>Rs ${sum(l,f=>f.cost_m)}M</td></tr>`}).join('')+`</table></div>
+<div class="card"><b>Ten feeders in most serious trouble</b> <span class="note">(click one). Not all have the same problem.</span>${feederTable([...F].sort((a,b)=>a.rank-b.rank).slice(0,10))}</div>`}
+const feederTable=l=>`<table><tr><th>Rank</th><th>Feeder</th><th>Region</th><th>Main driver</th><th>Loss %</th><th>Unpaid %</th><th>Outage h</th><th>Peak load %</th><th>Decision</th></tr>`+l.map(f=>`<tr class="row" data-f="${f.feeder}"><td>${f.rank}</td><td><b>${f.feeder}</b></td><td>${f.region}</td><td>${f.driver}</td><td>${f1(f.loss_pct)}</td><td>${f1(f.nonpay_pct)}</td><td>${f1(f.outage_hours,0)}</td><td>${f1(f.peak_load_pct,0)}</td><td>${f.selected?`<span class="tag y">${optTxt(f.plan)} (Rs ${f.cost_m}M)</span>`:'<span class="tag">watch-list</span>'}</td></tr>`).join('')+'</table>';
+function region(){const l=F.filter(f=>f.region==S.region).sort((a,b)=>a.rank-b.rank),T=totals(l);
+return `<div class="card"><b>${S.region}: ${l.length} feeders</b>, spend Rs ${T.spend}M, expected benefit Rs ${f1(T.tot)}M a year.${feederTable(l)}</div>`}
+const pairRow=(lab,cur,exp,max,u)=>`<div class="pair"><small>${lab}</small><div style="display:flex;gap:8px;align-items:center"><span style="width:80px">Now ${f1(cur)}${u}</span><div style="flex:1">${bar(cur,max,'b')}</div></div><div style="display:flex;gap:8px;align-items:center"><span style="width:80px">After ${f1(exp)}${u}</span><div style="flex:1">${bar(exp,max,'g')}</div></div></div>`;
+function spark(id){const m=Mo.filter(r=>r.feeder==id),w=420,h=130,x=i=>30+i*(w-40)/11,y=v=>h-18-v/100*(h-30);
+const line=k=>m.map((r,i)=>fin(r[k])?`${x(i)},${y(r[k])}`:null).filter(Boolean).join(' ');
+return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${[0,50,100].map(v=>`<line x1="30" x2="${w-10}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".15"/><text x="2" y="${y(v)+4}">${v}%</text>`).join('')}
+<polyline fill="none" stroke="#c0392b" stroke-width="2" points="${line('loss_pct')}"/><polyline fill="none" stroke="#0b6bcb" stroke-width="2" points="${line('recovery_pct')}"/>
+<text x="34" y="12" style="fill:#c0392b">Energy not billed %</text><text x="170" y="12" style="fill:#0b6bcb">Bills paid %</text><text x="30" y="${h-3}">${m[0].month}</text><text x="${w-60}" y="${h-3}">${m[11].month}</text></svg>`}
+function feeder(){const f=F.find(x=>x.feeder==S.feeder),b=ben(f),sc=f.plan.match(/[SC]/),el=f.plan.includes('A')?f.loss_pct*(1-eff('A')):f.loss_pct,eo=sc?f.nonpay_pct*(1-eff(sc[0])):f.nonpay_pct,eh=f.plan.includes('T')?f.overload_hours*(1-eff('T')):f.overload_hours;
+return `<div class="grid2"><div class="card"><b>${f.feeder}</b> <span class="tag">${f.region}</span> <span class="tag">${f.consumers} consumers</span> ${f.selected?`<span class="tag y">Funded: ${optTxt(f.plan)}</span>`:'<span class="tag">Not funded</span>'}
+<p><b>Why this decision:</b> ${f.why}</p>
+${f.selected?`<p>At the current slider: spend Rs ${f.cost_m}M, benefit Rs ${f1(b.tot)}M a year (money Rs ${f1(b.cash)}M + outage hours valued Rs ${f1(b.rel)}M), payback ${b.tot?f1(f.cost_m/b.tot,2):'n/a'} years.</p>`:''}
+<p class="note">Peak loading ${f1(f.peak_load_pct,0)}% of transformer rating; loss trend ${f1(f.loss_trend_pp)} pts and unpaid trend ${f1(f.nonpay_trend_pp)} pts (second vs first half of year).</p></div>
+<div class="card"><b>Current vs expected</b>${pairRow('Energy not billed (%)',f.loss_pct,el,Math.max(...F.map(x=>x.loss_pct)),'%')}${pairRow('Bills unpaid (%)',f.nonpay_pct,eo,Math.max(...F.map(x=>x.nonpay_pct)),'%')}${pairRow('Overload outage hours / yr',f.overload_hours,eh,Math.max(...F.map(x=>x.overload_hours),1),'h')}
+<b>Monthly history</b><br>${spark(f.feeder)}</div></div>`}
+function render(){kpis(S.level=='company'?F:S.level=='region'?F.filter(f=>f.region==S.region):F.filter(f=>f.feeder==S.feeder));
+$('#crumb').innerHTML=`<a data-go="company">Company</a>`+(S.region?` › <a data-go="region">${S.region}</a>`:'')+(S.feeder?` › ${S.feeder}`:'');
+$('#view').innerHTML=S.level=='company'?company():S.level=='region'?region():feeder();$('#slv').textContent=Math.round(t*100)+'% ('+(t==0?'low end':t==1?'high end':t==.5?'midpoint':'custom')+')'}
+document.addEventListener('click',e=>{const r=e.target.closest('[data-r]'),f=e.target.closest('[data-f]'),g=e.target.closest('[data-go]'),b=e.target.closest('button[data-t]');
+if(r){S={level:'region',region:r.dataset.r,feeder:null}}else if(f){const x=F.find(q=>q.feeder==f.dataset.f);S={level:'feeder',region:x.region,feeder:x.feeder}}else if(g){S=g.dataset.go=='company'?{level:'company',region:null,feeder:null}:{level:'region',region:S.region,feeder:null}}
+else if(b){t=+b.dataset.t/100;$('#sl').value=b.dataset.t;document.querySelectorAll('button[data-t]').forEach(x=>x.classList.toggle('on',x==b))}else return;render()});
+$('#sl').addEventListener('input',e=>{t=e.target.value/100;document.querySelectorAll('button[data-t]').forEach(x=>x.classList.remove('on'));render()});
+headline();render();
+</script></body></html>

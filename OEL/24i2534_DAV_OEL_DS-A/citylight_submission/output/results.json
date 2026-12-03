@@ -1,0 +1,456 @@
+{
+ "stats": {
+  "load_vs_overload": [
+   0.8643019808821882,
+   6.723963397361875e-13
+  ],
+  "load_vs_outage": [
+   0.676923076923077,
+   1.618721548503143e-06
+  ],
+  "loss_vs_nonpay": [
+   0.19549718574108818,
+   0.22668876726667342
+  ],
+  "loss_vs_nonpay_within_region": [
+   -0.05797373358348969,
+   0.722342042015286
+  ],
+  "kruskal": [
+   6.417682926829258,
+   0.09296603297626846
+  ]
+ },
+ "fair_cost": 1.860223678982365,
+ "fair_cost_pct": 3.1020210542262783,
+ "reg_spend": {
+  "Central": 35,
+  "Industrial": 12,
+  "Suburban": 20,
+  "Rural": 3
+ },
+ "company": {
+  "supplied_gwh": 54.17651530254234,
+  "unpaid_m": 192.37659013393096,
+  "outage_hours": 3883.066666666667,
+  "overload_hours": 1823.1999999999998,
+  "unbilled_value_m": 331.33128785988504,
+  "loss_pct": 15.828073357870398,
+  "nonpay_pct": 10.793353074810817
+ },
+ "mc": {
+  "p5": 52.4113545800705,
+  "p50": 58.14252493528825,
+  "p95": 63.8126418563975,
+  "p_payback_le_1_5y": 1.0,
+  "p_cash_payback_le_2_5y": 1.0
+ },
+ "rec_mid": {
+  "spend": 70,
+  "cash": 41.671268587305384,
+  "theft": 26.323188975171746,
+  "unpaid": 15.34807961213364,
+  "hours": 129.3175,
+  "rel": 16.43662679105867,
+  "total": 58.107895378364056,
+  "payback_total_yrs": 1.2046555729510013,
+  "payback_cash_yrs": 1.679814471050795,
+  "feeders": 7,
+  "regions": 4,
+  "rural_spend": 3
+ },
+ "rec_low": {
+  "spend": 70,
+  "cash": 30.9508539452803,
+  "theft": 19.742391731378806,
+  "unpaid": 11.208462213901495,
+  "hours": 101.20500000000001,
+  "rel": 12.863447053872006,
+  "total": 43.81430099915231,
+  "payback_total_yrs": 1.5976518717337136,
+  "payback_cash_yrs": 2.261650037952323,
+  "feeders": 7,
+  "regions": 4,
+  "rural_spend": 3
+ },
+ "rec_high": {
+  "spend": 70,
+  "cash": 52.39168322933047,
+  "theft": 32.903986218964675,
+  "unpaid": 19.487697010365782,
+  "hours": 157.43,
+  "rel": 20.009806528245342,
+  "total": 72.4014897575758,
+  "payback_total_yrs": 0.9668309344791552,
+  "payback_cash_yrs": 1.3360899227763665,
+  "feeders": 7,
+  "regions": 4,
+  "rural_spend": 3
+ },
+ "rec_hours_company": 3883.066666666667,
+ "revision": {
+  "mode": "revised",
+  "budget_before": 100,
+  "budget_after": 70,
+  "factor": 1.14,
+  "fix_region": "Rural",
+  "fix_window": "2025-09 to 2025-12",
+  "rows_fixed": 19,
+  "figures": [
+   {
+    "label": "Rural: energy not billed (loss %)",
+    "before": 21.76098983858314,
+    "after": 20.33164958522432,
+    "unit": "%"
+   },
+   {
+    "label": "Rural: energy supplied (GWh a year)",
+    "before": 5.872311,
+    "after": 5.769651611724632,
+    "unit": " GWh"
+   },
+   {
+    "label": "F35 (worst Rural feeder): loss %",
+    "before": 35.445,
+    "after": 34.09249416006453,
+    "unit": "%"
+   },
+   {
+    "label": "Rural: average monthly loss, Nov-Dec 2025 only (%)",
+    "before": 20.938157894736843,
+    "after": 9.869501071826104,
+    "unit": "%"
+   },
+   {
+    "label": "Rural: average monthly loss, Jan-Oct 2026 (unaffected months) (%)",
+    "before": 20.438978947368422,
+    "after": 20.438993972977315,
+    "unit": "%"
+   },
+   {
+    "label": "Company: energy not billed (loss %)",
+    "before": 15.991226543306404,
+    "after": 15.828073357870398,
+    "unit": "%"
+   }
+  ],
+  "plan_before": {
+   "n": 9,
+   "spend": 98,
+   "benefit": 69.77281407291116,
+   "hours": 129.3175
+  },
+  "plan_after": {
+   "n": 7,
+   "spend": 70,
+   "benefit": 58.107895378364056,
+   "hours": 129.3175
+  },
+  "regions": [
+   {
+    "region": "Central",
+    "n_before": 3,
+    "n_after": 3,
+    "spend_before": 35,
+    "spend_after": 35
+   },
+   {
+    "region": "Industrial",
+    "n_before": 2,
+    "n_after": 1,
+    "spend_before": 20,
+    "spend_after": 12
+   },
+   {
+    "region": "Rural",
+    "n_before": 2,
+    "n_after": 1,
+    "spend_before": 20,
+    "spend_after": 3
+   },
+   {
+    "region": "Suburban",
+    "n_before": 2,
+    "n_after": 2,
+    "spend_before": 23,
+    "spend_after": 20
+   }
+  ],
+  "changes": [
+   {
+    "feeder": "F18",
+    "region": "Industrial",
+    "change": "Left the plan",
+    "before": "S",
+    "after": "",
+    "before_name": "smart metering",
+    "after_name": "none",
+    "cost_before": 8,
+    "cost_after": 0,
+    "reason": "Was funded for smart metering (Rs 8M, about Rs 4.9M a year). Dropped because of the budget cut (Rs 100M to Rs 70M), not the meter correction: with the correction alone and Rs 100M the plan for this feeder was unchanged. It returned Rs 0.62M a year per Rs 1M, against Rs 0.83M for the Rs 70M plan as a whole, so it was the cheapest place to cut. Its loss was 12.2% before and 12.2% after the meter correction, so the correction does not explain the drop.",
+    "consumers": 1660
+   },
+   {
+    "feeder": "F22",
+    "region": "Suburban",
+    "change": "Scaled down",
+    "before": "AC",
+    "after": "A",
+    "before_name": "anti-theft cabling + community recovery programme",
+    "after_name": "anti-theft cabling",
+    "cost_before": 15,
+    "cost_after": 12,
+    "reason": "Was anti-theft cabling + community recovery programme (Rs 15M); now anti-theft cabling (Rs 12M). Dropped: community recovery programme. Saves Rs 3M and gives up about Rs 2.1M a year of benefit. Cause: the budget cut (Rs 100M to Rs 70M), not the meter correction: with the correction alone and Rs 100M the plan for this feeder was unchanged.",
+    "consumers": 4870
+   },
+   {
+    "feeder": "F35",
+    "region": "Rural",
+    "change": "Left the plan",
+    "before": "A",
+    "after": "",
+    "before_name": "anti-theft cabling",
+    "after_name": "none",
+    "cost_before": 12,
+    "cost_after": 0,
+    "reason": "Was funded for anti-theft cabling (Rs 12M, about Rs 3.6M a year). Dropped because of the budget cut (Rs 100M to Rs 70M), not the meter correction: with the correction alone and Rs 100M the plan for this feeder was unchanged. It returned Rs 0.30M a year per Rs 1M, against Rs 0.83M for the Rs 70M plan as a whole, so it was the cheapest place to cut. Its loss was 35.4% before and 34.1% after the meter correction, so the correction does not explain the drop.",
+    "consumers": 1419
+   },
+   {
+    "feeder": "F40",
+    "region": "Rural",
+    "change": "Scaled down",
+    "before": "S",
+    "after": "C",
+    "before_name": "smart metering",
+    "after_name": "community recovery programme",
+    "cost_before": 8,
+    "cost_after": 3,
+    "reason": "Was smart metering (Rs 8M); now community recovery programme (Rs 3M). Dropped: smart metering; added: community recovery programme. Saves Rs 5M and gives up about Rs 1.0M a year of benefit. Cause: the budget cut (Rs 100M to Rs 70M), not the meter correction: with the correction alone and Rs 100M the plan for this feeder was unchanged.",
+    "consumers": 1762
+   }
+  ]
+ },
+ "strategies": [
+  {
+   "strategy": "Recommended (value + one-feeder-per-region rule)",
+   "scenario": "low",
+   "spend": 70,
+   "cash": 30.951,
+   "theft": 19.742,
+   "unpaid": 11.208,
+   "hours": 101.205,
+   "rel": 12.863,
+   "total": 43.814,
+   "payback_total_yrs": 1.598,
+   "payback_cash_yrs": 2.262,
+   "feeders": 7,
+   "regions": 4,
+   "rural_spend": 3
+  },
+  {
+   "strategy": "Recommended (value + one-feeder-per-region rule)",
+   "scenario": "mid",
+   "spend": 70,
+   "cash": 41.671,
+   "theft": 26.323,
+   "unpaid": 15.348,
+   "hours": 129.317,
+   "rel": 16.437,
+   "total": 58.108,
+   "payback_total_yrs": 1.205,
+   "payback_cash_yrs": 1.68,
+   "feeders": 7,
+   "regions": 4,
+   "rural_spend": 3
+  },
+  {
+   "strategy": "Recommended (value + one-feeder-per-region rule)",
+   "scenario": "high",
+   "spend": 70,
+   "cash": 52.392,
+   "theft": 32.904,
+   "unpaid": 19.488,
+   "hours": 157.43,
+   "rel": 20.01,
+   "total": 72.401,
+   "payback_total_yrs": 0.967,
+   "payback_cash_yrs": 1.336,
+   "feeders": 7,
+   "regions": 4,
+   "rural_spend": 3
+  },
+  {
+   "strategy": "Cash-first (Finance view)",
+   "scenario": "low",
+   "spend": 69,
+   "cash": 37.706,
+   "theft": 19.742,
+   "unpaid": 17.963,
+   "hours": 0.0,
+   "rel": 0.0,
+   "total": 37.706,
+   "payback_total_yrs": 1.83,
+   "payback_cash_yrs": 1.83,
+   "feeders": 8,
+   "regions": 3,
+   "rural_spend": 0
+  },
+  {
+   "strategy": "Cash-first (Finance view)",
+   "scenario": "mid",
+   "spend": 69,
+   "cash": 51.825,
+   "theft": 26.323,
+   "unpaid": 25.501,
+   "hours": 0.0,
+   "rel": 0.0,
+   "total": 51.825,
+   "payback_total_yrs": 1.331,
+   "payback_cash_yrs": 1.331,
+   "feeders": 8,
+   "regions": 3,
+   "rural_spend": 0
+  },
+  {
+   "strategy": "Cash-first (Finance view)",
+   "scenario": "high",
+   "spend": 69,
+   "cash": 65.943,
+   "theft": 32.904,
+   "unpaid": 33.04,
+   "hours": 0.0,
+   "rel": 0.0,
+   "total": 65.943,
+   "payback_total_yrs": 1.046,
+   "payback_cash_yrs": 1.046,
+   "feeders": 8,
+   "regions": 3,
+   "rural_spend": 0
+  },
+  {
+   "strategy": "Worst-first (priority rank)",
+   "scenario": "low",
+   "spend": 68,
+   "cash": 12.816,
+   "theft": 8.27,
+   "unpaid": 4.546,
+   "hours": 113.242,
+   "rel": 8.702,
+   "total": 21.518,
+   "payback_total_yrs": 3.16,
+   "payback_cash_yrs": 5.306,
+   "feeders": 4,
+   "regions": 4,
+   "rural_spend": 27
+  },
+  {
+   "strategy": "Worst-first (priority rank)",
+   "scenario": "mid",
+   "spend": 68,
+   "cash": 17.314,
+   "theft": 11.027,
+   "unpaid": 6.287,
+   "hours": 144.699,
+   "rel": 11.119,
+   "total": 28.433,
+   "payback_total_yrs": 2.392,
+   "payback_cash_yrs": 3.927,
+   "feeders": 4,
+   "regions": 4,
+   "rural_spend": 27
+  },
+  {
+   "strategy": "Worst-first (priority rank)",
+   "scenario": "high",
+   "spend": 68,
+   "cash": 21.812,
+   "theft": 13.784,
+   "unpaid": 8.028,
+   "hours": 176.155,
+   "rel": 13.536,
+   "total": 35.348,
+   "payback_total_yrs": 1.924,
+   "payback_cash_yrs": 3.118,
+   "feeders": 4,
+   "regions": 4,
+   "rural_spend": 27
+  }
+ ],
+ "sensitivity": [
+  {
+   "rs_per_consumer_hour": 0,
+   "transformer_feeders": 0,
+   "feeders_funded": 8,
+   "same_feeders_as_recommended": 6
+  },
+  {
+   "rs_per_consumer_hour": 10,
+   "transformer_feeders": 0,
+   "feeders_funded": 8,
+   "same_feeders_as_recommended": 6
+  },
+  {
+   "rs_per_consumer_hour": 20,
+   "transformer_feeders": 1,
+   "feeders_funded": 7,
+   "same_feeders_as_recommended": 7
+  },
+  {
+   "rs_per_consumer_hour": 40,
+   "transformer_feeders": 3,
+   "feeders_funded": 7,
+   "same_feeders_as_recommended": 5
+  }
+ ],
+ "regions": [
+  {
+   "region": "Central",
+   "feeders": 10,
+   "loss_mean": 12.58,
+   "loss_min": 5.17,
+   "loss_max": 25.83,
+   "loss_sd": 6.31,
+   "nonpay_mean": 8.13,
+   "outage_mean": 96.94,
+   "serious": 1,
+   "above_company_p75_loss": 1
+  },
+  {
+   "region": "Industrial",
+   "feeders": 8,
+   "loss_mean": 15.49,
+   "loss_min": 4.18,
+   "loss_max": 28.12,
+   "loss_sd": 8.86,
+   "nonpay_mean": 7.27,
+   "outage_mean": 61.98,
+   "serious": 0,
+   "above_company_p75_loss": 3
+  },
+  {
+   "region": "Rural",
+   "feeders": 10,
+   "loss_mean": 19.11,
+   "loss_min": 12.24,
+   "loss_max": 34.09,
+   "loss_sd": 6.35,
+   "nonpay_mean": 15.0,
+   "outage_mean": 136.1,
+   "serious": 5,
+   "above_company_p75_loss": 4
+  },
+  {
+   "region": "Suburban",
+   "feeders": 12,
+   "loss_mean": 16.3,
+   "loss_min": 9.4,
+   "loss_max": 30.28,
+   "loss_sd": 5.21,
+   "nonpay_mean": 14.29,
+   "outage_mean": 88.08,
+   "serious": 4,
+   "above_company_p75_loss": 2
+  }
+ ]
+}

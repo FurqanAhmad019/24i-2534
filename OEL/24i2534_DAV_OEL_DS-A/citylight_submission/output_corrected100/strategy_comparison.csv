@@ -1,0 +1,10 @@
+strategy,scenario,spend,cash,theft,unpaid,hours,rel,total,payback_total_yrs,payback_cash_yrs,feeders,regions,rural_spend
+Recommended (value + fairness floor),low,98,39.193,22.26,16.933,101.205,12.863,52.057,1.883,2.5,9,4,20
+Recommended (value + fairness floor),mid,98,53.137,29.68,23.457,129.317,16.437,69.574,1.409,1.844,9,4,20
+Recommended (value + fairness floor),high,98,67.081,37.1,29.981,157.43,20.01,87.091,1.125,1.461,9,4,20
+Cash-first (Finance view),low,100,50.288,19.742,30.546,0.0,0.0,50.288,1.989,1.989,10,3,0
+Cash-first (Finance view),mid,100,67.778,26.323,41.455,0.0,0.0,67.778,1.475,1.475,10,3,0
+Cash-first (Finance view),high,100,85.268,32.904,52.364,0.0,0.0,85.268,1.173,1.173,10,3,0
+Worst-first (priority rank),low,99,14.971,8.27,6.701,184.252,9.693,24.664,4.014,6.613,5,2,61
+Worst-first (priority rank),mid,99,20.563,11.027,9.536,235.434,12.385,32.948,3.005,4.814,5,2,61
+Worst-first (priority rank),high,99,26.155,13.784,12.371,286.615,15.078,41.233,2.401,3.785,5,2,61

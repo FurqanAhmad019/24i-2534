@@ -1,0 +1,314 @@
+{
+ "stats": {
+  "load_vs_overload": [
+   0.8643019808821882,
+   6.72396339736188e-13
+  ],
+  "load_vs_outage": [
+   0.676923076923077,
+   1.6187215485031408e-06
+  ],
+  "loss_vs_nonpay": [
+   0.21500938086303945,
+   0.18274104272308644
+  ],
+  "loss_vs_nonpay_within_region": [
+   -0.057410881801125704,
+   0.7249320811813885
+  ],
+  "kruskal": [
+   8.211280487804885,
+   0.04184114224912491
+  ]
+ },
+ "fair_cost": 8.845056281000296,
+ "fair_cost_pct": 11.25069432837954,
+ "reg_spend": {
+  "Central": 35,
+  "Industrial": 20,
+  "Suburban": 23,
+  "Rural": 20
+ },
+ "company": {
+  "supplied_gwh": 54.279174182368706,
+  "unpaid_m": 192.37659013393096,
+  "outage_hours": 3883.066666666667,
+  "overload_hours": 1823.1999999999998,
+  "unbilled_value_m": 334.48709785094354,
+  "loss_pct": 15.991224581308366,
+  "nonpay_pct": 10.793353074810817
+ },
+ "mc": {
+  "p5": 63.78692787890637,
+  "p50": 69.8717226472086,
+  "p95": 75.76060963852959,
+  "p_payback_le_1_5y": 0.8838,
+  "p_cash_payback_le_2_5y": 1.0
+ },
+ "rec_mid": {
+  "spend": 98,
+  "cash": 53.33618728185249,
+  "theft": 29.879417825023317,
+  "unpaid": 23.45676945682917,
+  "hours": 129.3175,
+  "rel": 16.43662679105867,
+  "total": 69.77281407291116,
+  "payback_total_yrs": 1.4045585132569256,
+  "payback_cash_yrs": 1.837401677816297,
+  "feeders": 9,
+  "regions": 4,
+  "rural_spend": 20
+ },
+ "rec_low": {
+  "spend": 98,
+  "cash": 39.34238526473108,
+  "theft": 22.409563368767483,
+  "unpaid": 16.932821895963595,
+  "hours": 101.20500000000001,
+  "rel": 12.863447053872006,
+  "total": 52.205832318603086,
+  "payback_total_yrs": 1.8771848976934817,
+  "payback_cash_yrs": 2.490952171317716,
+  "feeders": 9,
+  "regions": 4,
+  "rural_spend": 20
+ },
+ "rec_high": {
+  "spend": 98,
+  "cash": 67.3299892989739,
+  "theft": 37.34927228127914,
+  "unpaid": 29.980717017694754,
+  "hours": 157.43,
+  "rel": 20.009806528245342,
+  "total": 87.33979582721923,
+  "payback_total_yrs": 1.122054374776298,
+  "payback_cash_yrs": 1.4555178312124506,
+  "feeders": 9,
+  "regions": 4,
+  "rural_spend": 20
+ },
+ "rec_hours_company": 3883.066666666667,
+ "revision": null,
+ "strategies": [
+  {
+   "strategy": "Recommended (value + fairness floor)",
+   "scenario": "low",
+   "spend": 98,
+   "cash": 39.342,
+   "theft": 22.41,
+   "unpaid": 16.933,
+   "hours": 101.205,
+   "rel": 12.863,
+   "total": 52.206,
+   "payback_total_yrs": 1.877,
+   "payback_cash_yrs": 2.491,
+   "feeders": 9,
+   "regions": 4,
+   "rural_spend": 20
+  },
+  {
+   "strategy": "Recommended (value + fairness floor)",
+   "scenario": "mid",
+   "spend": 98,
+   "cash": 53.336,
+   "theft": 29.879,
+   "unpaid": 23.457,
+   "hours": 129.317,
+   "rel": 16.437,
+   "total": 69.773,
+   "payback_total_yrs": 1.405,
+   "payback_cash_yrs": 1.837,
+   "feeders": 9,
+   "regions": 4,
+   "rural_spend": 20
+  },
+  {
+   "strategy": "Recommended (value + fairness floor)",
+   "scenario": "high",
+   "spend": 98,
+   "cash": 67.33,
+   "theft": 37.349,
+   "unpaid": 29.981,
+   "hours": 157.43,
+   "rel": 20.01,
+   "total": 87.34,
+   "payback_total_yrs": 1.122,
+   "payback_cash_yrs": 1.456,
+   "feeders": 9,
+   "regions": 4,
+   "rural_spend": 20
+  },
+  {
+   "strategy": "Cash-first (Finance view)",
+   "scenario": "low",
+   "spend": 100,
+   "cash": 50.288,
+   "theft": 19.742,
+   "unpaid": 30.546,
+   "hours": 0.0,
+   "rel": 0.0,
+   "total": 50.288,
+   "payback_total_yrs": 1.989,
+   "payback_cash_yrs": 1.989,
+   "feeders": 10,
+   "regions": 3,
+   "rural_spend": 0
+  },
+  {
+   "strategy": "Cash-first (Finance view)",
+   "scenario": "mid",
+   "spend": 100,
+   "cash": 67.778,
+   "theft": 26.323,
+   "unpaid": 41.455,
+   "hours": 0.0,
+   "rel": 0.0,
+   "total": 67.778,
+   "payback_total_yrs": 1.475,
+   "payback_cash_yrs": 1.475,
+   "feeders": 10,
+   "regions": 3,
+   "rural_spend": 0
+  },
+  {
+   "strategy": "Cash-first (Finance view)",
+   "scenario": "high",
+   "spend": 100,
+   "cash": 85.268,
+   "theft": 32.904,
+   "unpaid": 52.364,
+   "hours": 0.0,
+   "rel": 0.0,
+   "total": 85.268,
+   "payback_total_yrs": 1.173,
+   "payback_cash_yrs": 1.173,
+   "feeders": 10,
+   "regions": 3,
+   "rural_spend": 0
+  },
+  {
+   "strategy": "Worst-first (priority rank)",
+   "scenario": "low",
+   "spend": 99,
+   "cash": 15.05,
+   "theft": 8.349,
+   "unpaid": 6.701,
+   "hours": 184.252,
+   "rel": 9.695,
+   "total": 24.745,
+   "payback_total_yrs": 4.001,
+   "payback_cash_yrs": 6.578,
+   "feeders": 5,
+   "regions": 2,
+   "rural_spend": 61
+  },
+  {
+   "strategy": "Worst-first (priority rank)",
+   "scenario": "mid",
+   "spend": 99,
+   "cash": 20.668,
+   "theft": 11.132,
+   "unpaid": 9.536,
+   "hours": 235.434,
+   "rel": 12.388,
+   "total": 33.057,
+   "payback_total_yrs": 2.995,
+   "payback_cash_yrs": 4.79,
+   "feeders": 5,
+   "regions": 2,
+   "rural_spend": 61
+  },
+  {
+   "strategy": "Worst-first (priority rank)",
+   "scenario": "high",
+   "spend": 99,
+   "cash": 26.287,
+   "theft": 13.915,
+   "unpaid": 12.371,
+   "hours": 286.615,
+   "rel": 15.082,
+   "total": 41.368,
+   "payback_total_yrs": 2.393,
+   "payback_cash_yrs": 3.766,
+   "feeders": 5,
+   "regions": 2,
+   "rural_spend": 61
+  }
+ ],
+ "sensitivity": [
+  {
+   "rs_per_consumer_hour": 0,
+   "transformer_feeders": 0,
+   "feeders_funded": 10,
+   "same_feeders_as_recommended": 8
+  },
+  {
+   "rs_per_consumer_hour": 10,
+   "transformer_feeders": 0,
+   "feeders_funded": 10,
+   "same_feeders_as_recommended": 8
+  },
+  {
+   "rs_per_consumer_hour": 20,
+   "transformer_feeders": 1,
+   "feeders_funded": 9,
+   "same_feeders_as_recommended": 9
+  },
+  {
+   "rs_per_consumer_hour": 40,
+   "transformer_feeders": 4,
+   "feeders_funded": 8,
+   "same_feeders_as_recommended": 6
+  }
+ ],
+ "regions": [
+  {
+   "region": "Central",
+   "feeders": 10,
+   "loss_mean": 12.58,
+   "loss_min": 5.17,
+   "loss_max": 25.83,
+   "loss_sd": 6.31,
+   "nonpay_mean": 8.13,
+   "outage_mean": 96.94,
+   "serious": 1,
+   "above_company_p75_loss": 1
+  },
+  {
+   "region": "Industrial",
+   "feeders": 8,
+   "loss_mean": 15.49,
+   "loss_min": 4.18,
+   "loss_max": 28.12,
+   "loss_sd": 8.86,
+   "nonpay_mean": 7.27,
+   "outage_mean": 61.98,
+   "serious": 0,
+   "above_company_p75_loss": 3
+  },
+  {
+   "region": "Rural",
+   "feeders": 10,
+   "loss_mean": 20.58,
+   "loss_min": 13.96,
+   "loss_max": 35.44,
+   "loss_sd": 6.28,
+   "nonpay_mean": 15.0,
+   "outage_mean": 136.1,
+   "serious": 6,
+   "above_company_p75_loss": 4
+  },
+  {
+   "region": "Suburban",
+   "feeders": 12,
+   "loss_mean": 16.3,
+   "loss_min": 9.4,
+   "loss_max": 30.28,
+   "loss_sd": 5.21,
+   "nonpay_mean": 14.29,
+   "outage_mean": 88.08,
+   "serious": 3,
+   "above_company_p75_loss": 2
+  }
+ ]
+}

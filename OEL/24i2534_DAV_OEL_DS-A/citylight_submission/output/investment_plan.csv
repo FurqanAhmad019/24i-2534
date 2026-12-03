@@ -1,0 +1,8 @@
+feeder,region,plan,cost_m,benefit_low_m,benefit_mid_m,benefit_high_m,driver,rank
+F01,Central,T,15,12.86,16.44,20.01,Overload & outages,12
+F03,Central,A,12,6.52,8.69,10.86,Losses,20
+F06,Central,S,8,5.14,6.97,8.81,Non-payment,33
+F13,Industrial,A,12,5.92,7.89,9.86,Losses,29
+F22,Suburban,A,12,7.31,9.75,12.18,Multiple causes,1
+F27,Suburban,S,8,5.72,7.77,9.81,Multiple causes,9
+F40,Rural,C,3,0.35,0.61,0.87,Non-payment,13

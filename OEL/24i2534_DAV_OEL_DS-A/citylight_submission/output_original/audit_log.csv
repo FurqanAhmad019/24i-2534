@@ -1,0 +1,31 @@
+file,issue,action,records,rationale
+energy,exact duplicate rows,dropped,12,"identical in every field; double counts energy, money or outages"
+energy,"inconsistent feeder names (case, spaces, ""F-01"", ""Feeder 1"")",standardised to F## id,152,same feeder written several ways; joins would silently lose rows
+energy,"feeder renamed mid-year (F12-N, F26B)",mapped back to original id using field notes,12,field notes confirm the rename; history must stay on one feeder
+energy,month in non-standard format (e.g. Mar-26),converted to YYYY-MM,4,unambiguous; true period recoverable
+energy,"invalid / impossible / out-of-window month (2026-13, 2026-02-30, TBD ...)",dropped,6,"period cannot be recovered, so the value cannot be placed in time (feeder-month becomes a gap, not a guess)"
+energy,rows labelled kWh mixed with MWh,converted to MWh,10,unit column says kWh; values were 1000x too large
+energy,unit-less rows ~1000x feeder median (silent kWh),divided by 1000,4,magnitude only plausible as kWh recorded under an MWh label
+energy,energy: extra-zero typo in supplied_mwh (about 10x feeder median),divided by 10 (corrected),5,"dividing by 10 lands within 0.6-1.6x of the feeder median (allows seasonality): a hand-entry slip, not demand"
+energy,energy: extra-zero typo in peak_kw (about 10x feeder median),divided by 10 (corrected),3,"dividing by 10 lands within 0.6-1.6x of the feeder median (allows seasonality): a hand-entry slip, not demand"
+energy,negative / zero billed_mwh,set to missing,3,energy cannot be negative; record kept so the other fields still count
+energy,billed > supplied in a month with a meter-replacement note,"kept, flagged, excluded from loss % only",2,field supervisor says readings were unreliable that month: a WARNING explained by the notes
+energy,unusual supplied_mwh (>40% from feeder median),"kept, flagged as warning",1,seasonal / heatwave peaks and surges are real; 1 corroborated as genuine by inspector note
+energy,unusual billed_mwh (>40% from feeder median),"kept, flagged as warning",2,seasonal / heatwave peaks and surges are real; 1 corroborated as genuine by inspector note
+energy,unusual peak_kw (>40% from feeder median),"kept, flagged as warning",14,seasonal / heatwave peaks and surges are real; 1 corroborated as genuine by inspector note
+energy,missing billed_mwh / peak_kw,left missing (no imputation),15,month excluded from the affected ratio only
+billing,exact duplicate rows,dropped,10,"identical in every field; double counts energy, money or outages"
+billing,"inconsistent feeder names (case, spaces, ""F-01"", ""Feeder 1"")",standardised to F## id,137,same feeder written several ways; joins would silently lose rows
+billing,"feeder renamed mid-year (F12-N, F26B)",mapped back to original id using field notes,12,field notes confirm the rename; history must stay on one feeder
+billing,"amounts stored as text (""Rs 1,234,567"")",stripped to numbers,15,text breaks sums
+billing,amounts in Rs thousand mixed with Rs,multiplied by 1000,6,value ~0.1% of the feeder median
+billing,paid > billed,"kept, recovery capped at 100%",10,likely advance / arrears payment; cannot count as extra recovery
+billing,missing paid amount,left missing,5,month excluded from non-payment only
+outages,exact duplicate rows,dropped,8,"identical in every field; double counts energy, money or outages"
+outages,"inconsistent feeder names (case, spaces, ""F-01"", ""Feeder 1"")",standardised to F## id,395,same feeder written several ways; joins would silently lose rows
+outages,"feeder renamed mid-year (F12-N, F26B)",mapped back to original id using field notes,42,field notes confirm the rename; history must stay on one feeder
+outages,dd/mm/yyyy timestamps mixed with ISO,parsed with explicit day-first format,20,slash dates are day-first in this source; no month-first ambiguity left
+outages,"cause spelled many ways (OVERLOAD, Over-load, FLT)",mapped to 6 standard causes,12,needed for overload analysis
+outages,missing cause,labelled Unknown (not counted as overload),10,conservative: never inflates overload evidence
+outages,restoration before start,"hours replaced by cause median, event kept",6,the outage happened; its duration is unknown
+outages,outage longer than 30 days,"hours replaced by cause median, event kept",3,"almost certainly a missing restoration entry, not a 40-day outage"

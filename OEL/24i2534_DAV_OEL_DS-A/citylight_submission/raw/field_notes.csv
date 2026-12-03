@@ -1,0 +1,15 @@
+feeder,date,type,note
+F12,2026-05-01,rename,Feeder F12 renamed to F12-N
+F26,2026-05-01,rename,Feeder F26 renamed to F26B
+F09,2026-03-15,meter,Meter replaced; readings unreliable for the month
+F20,2026-06-10,meter,Meter replaced; readings unreliable for the month
+F37,2026-02-12,meter,Meter replaced; readings unreliable for the month
+F15,2026-03-20,inspection,Factory restart surge confirmed by inspector; genuine demand
+F03,2026-04-02,inspection,Illegal tapping found on several spans
+F14,2026-04-20,inspection,Illegal tapping and bypassed meters found
+F01,2026-06-05,inspection,"Transformer overheating, oil leak"
+F10,2026-06-18,inspection,Transformer overheating
+F24,2026-07-02,inspection,"Transformer overloaded, tripping"
+F06,2026-05-09,inspection,Many consumers disputing bills
+F18,2026-05-22,inspection,"Large industrial arrears, payment plan pending"
+F30,2026-06-01,hand,Readings entered by hand for the month

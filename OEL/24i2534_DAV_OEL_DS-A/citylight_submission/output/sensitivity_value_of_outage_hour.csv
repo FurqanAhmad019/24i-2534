@@ -1,0 +1,5 @@
+rs_per_consumer_hour,transformer_feeders,feeders_funded,same_feeders_as_recommended
+0,0,8,6
+10,0,8,6
+20,1,7,7
+40,3,7,5
